@@ -6,8 +6,8 @@ import { ThemeProvider } from "../components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Obaridormuru — UI/UX Designer",
-  description: "UI/UX designer creating intuitive, user-friendly digital experiences that simplify complex ideas.",
+  title: "Obaridormuru — UI/UX Designer & Prompt Engineer",
+  description: "UI/UX designer and prompt engineer creating intuitive digital experiences and clear, structured prompts for useful, consistent AI outputs.",
 }
 
 export default function RootLayout({
@@ -20,7 +20,8 @@ export default function RootLayout({
       <body className={inter.className + " bg-background text-foreground"}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <Navigation />

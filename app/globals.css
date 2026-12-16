@@ -4,6 +4,29 @@
 
 @layer base {
   :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 0 0% 45%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
     --background: 0 0% 4%;
     --foreground: 0 0% 95%;
     --card: 0 0% 7%;
@@ -23,7 +46,6 @@
     --border: 0 0% 18%;
     --input: 0 0% 18%;
     --ring: 0 0% 70%;
-    --radius: 0.5rem;
   }
 
   * {
@@ -46,21 +68,6 @@
   backdrop-filter: blur(16px);
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: hsl(var(--foreground));
-  text-decoration: none;
-}
-
-.brand-initials {
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: -0.1em;
-}
-
-.brand-name,
 .eyebrow,
 .scroll-link {
   font-size: 0.68rem;
@@ -68,8 +75,11 @@
   letter-spacing: 0.16em;
 }
 
-.brand-name {
-  color: hsl(var(--muted-foreground));
+.theme-toggle {
+  flex: none;
+  border-color: hsl(var(--border));
+  border-radius: 0.25rem;
+  color: hsl(var(--foreground));
 }
 
 .nav-link {
@@ -82,19 +92,6 @@
 .nav-link:hover,
 .nav-link-active {
   color: hsl(var(--foreground));
-}
-
-.header-contact {
-  align-items: center;
-  gap: 0.55rem;
-  color: hsl(var(--foreground));
-  font-size: 0.82rem;
-  text-decoration: none;
-}
-
-.header-contact span {
-  color: hsl(var(--muted-foreground));
-  font-size: 1rem;
 }
 
 .mobile-menu {
