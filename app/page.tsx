@@ -1,23 +1,14 @@
 import Image from "next/image"
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { ArrowDownRight } from "lucide-react"
 import { cms } from "@/lib/cms"
-import { AboutSection, ProjectsSection } from "@/components/portfolio-sections"
-import { ContactSection } from "@/components/contact-form"
 
 export default async function Home() {
-  const [profile, projectEntries, promptEntries] = await Promise.all([
-    cms.getEntry("profile", "obari"),
-    cms.getEntries("project"),
-    cms.getEntries("prompt"),
-  ])
+  const profile = await cms.getEntry("profile", "obari")
   if (!profile) throw new Error("Portfolio profile content is missing")
 
-  const projects = projectEntries.map((entry) => entry.data)
-  const prompts = promptEntries.map((entry) => entry.data)
-
   return (
-    <div className="portfolio-home">
-      <section id="home" className="hero mx-auto flex min-h-[calc(100svh-4.5rem)] w-full max-w-6xl flex-col items-center justify-center px-6 py-12 text-center sm:px-10 scroll-mt-20">
+    <section id="home" className="hero mx-auto flex min-h-[calc(100svh-4.5rem)] w-full max-w-6xl flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
         <div className="hero-content flex w-full flex-col items-center">
           <div className="avatar-frame mb-8">
             <Image
@@ -34,16 +25,11 @@ export default async function Home() {
           <h1 className="hero-title text-balance">Hi, I&apos;m <span>{profile.data.displayName}</span></h1>
           <p className="hero-description mt-6 max-w-2xl text-pretty">{profile.data.heroDescription}</p>
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-            <a className="button-primary" href="#projects">Explore my work <ArrowDownRight aria-hidden="true" size={17} /></a>
-            <a className="button-secondary" href="#contact">Get in touch <ArrowDownRight aria-hidden="true" size={17} /></a>
+            <Link className="button-primary" href="/projects">Explore my work <ArrowDownRight aria-hidden="true" size={17} /></Link>
+            <Link className="button-secondary" href="/contact">Get in touch <ArrowDownRight aria-hidden="true" size={17} /></Link>
           </div>
         </div>
-        <a className="scroll-link mt-10" href="#about"><ArrowDownRight aria-hidden="true" size={15} /><span>A LITTLE ABOUT ME</span></a>
-      </section>
-      <AboutSection profile={profile.data} />
-      <ProjectsSection projects={projects} prompts={prompts} />
-      <ContactSection />
-      <footer className="site-footer"><span>© {new Date().getFullYear()} {profile.data.displayName}</span><a href="#home">Back to top <ArrowUpRight aria-hidden="true" /></a></footer>
-    </div>
+        <Link className="scroll-link mt-10" href="/about"><ArrowDownRight aria-hidden="true" size={15} /><span>A LITTLE ABOUT ME</span></Link>
+    </section>
   )
 }

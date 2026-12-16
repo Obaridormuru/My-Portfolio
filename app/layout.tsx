@@ -2,6 +2,7 @@ import { Inter } from 'next/font/google'
 import "./globals.css"
 import { Navigation } from "../components/navigation"
 import { ThemeProvider } from "../components/theme-provider"
+import { RouteTransition } from "../components/route-transition"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -25,7 +26,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Navigation />
-          <main className="min-h-screen bg-background text-foreground">{children}</main>
+          <main className="min-h-screen bg-background text-foreground"><RouteTransition>{children}</RouteTransition></main>
         </ThemeProvider>
       </body>
     </html>

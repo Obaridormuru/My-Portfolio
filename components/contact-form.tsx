@@ -96,7 +96,6 @@ export function ContactSection() {
           <h2>Have a good idea?<br /><span>Let&apos;s make it clear.</span></h2>
           <p className="contact-lede">Tell me what you&apos;re working on. I&apos;ll get back to you as soon as I can.</p>
           <p className="contact-email-link">A thoughtful note is a good place to start.</p>
-          <div className="contact-mark" aria-hidden="true"><span>O.</span><i>DESIGN<br />MEETS<br />LANGUAGE</i></div>
         </div>
         <div className="contact-form-panel"><ContactForm /></div>
       </div>

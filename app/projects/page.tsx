@@ -8,11 +8,11 @@ export default async function Projects() {
   ])
 
   return (
-    <main className="projects-page">
+    <div className="projects-page">
       <ProjectsSection
         projects={projectEntries.map((entry) => entry.data)}
         prompts={promptEntries.map((entry) => entry.data)}
       />
-    </main>
+    </div>
   )
 }

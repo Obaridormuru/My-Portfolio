@@ -1,6 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowDownRight, ArrowUpRight, ExternalLink } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 
 type Project = {
@@ -94,7 +93,6 @@ export function ProjectsSection({ projects, prompts }: { projects: Project[]; pr
           <div className="section-heading prompt-heading"><div><p className="section-kicker">PROMPT LIBRARY</p><h2>Thoughtful inputs. Better outputs.</h2></div><p className="section-intro">Reusable starting points for clearer, more consistent AI-assisted work.</p></div>
           <PromptGrid prompts={prompts} />
         </div>
-        <div className="section-end-link"><Link href="/projects">View all work <ArrowUpRight aria-hidden="true" /></Link></div>
       </div>
     </section>
   )
@@ -104,13 +102,12 @@ export function AboutSection({ profile }: { profile: Profile }) {
   return (
     <section id="about" className="portfolio-section about-section scroll-mt-20">
       <div className="section-inner about-inner">
-        <div><p className="section-kicker">A LITTLE ABOUT ME</p><h2>Design with clarity.<br />Prompts with purpose.</h2></div>
+        <div><p className="section-kicker">ABOUT</p><h2>About me.</h2></div>
         <div className="about-copy">
           <p className="about-name">{profile.displayName}</p>
           <p>{profile.aboutIntro}</p>
           <p>{profile.promptEngineeringApproach}</p>
           <div className="skill-pills">{[...profile.uiuxSkills.slice(0, 3), ...profile.promptEngineeringSkills.slice(0, 3)].map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}</div>
-          <Link className="text-link" href="/about">More about my approach <ArrowDownRight aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

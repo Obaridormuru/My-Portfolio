@@ -33,7 +33,7 @@ export function Navigation() {
           {routes.map((route) => (
             <Link
               key={route.href}
-              href={route.href === "/" ? "/#home" : `/#${route.href.slice(1)}`}
+              href={route.href}
               aria-current={pathname === route.href ? "page" : undefined}
               className={cn("nav-link", pathname === route.href && "nav-link-active")}
             >
@@ -65,7 +65,7 @@ export function Navigation() {
                 {routes.map((route) => (
                   <Link
                     key={route.href}
-                    href={route.href === "/" ? "/#home" : `/#${route.href.slice(1)}`}
+                    href={route.href}
                     aria-current={pathname === route.href ? "page" : undefined}
                     className={cn("mobile-nav-link", pathname === route.href && "nav-link-active")}
                     onClick={() => setIsOpen(false)}
