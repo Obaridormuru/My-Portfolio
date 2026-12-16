@@ -1,6 +1,8 @@
 import Image from "next/image"
-import { ExternalLink } from "lucide-react"
+import { Download, ExternalLink } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { ProfilePhoto } from "@/components/profile-photo"
+import { CV_DOWNLOAD_PATH } from "@/lib/portfolio-assets"
 
 type Project = {
   title: string
@@ -20,11 +22,17 @@ type Prompt = {
 }
 
 type Profile = {
+  name: string
   displayName: string
   aboutIntro: string
   promptEngineeringApproach: string
+  creativeInterests: string
+  closingStatement: string
   uiuxSkills: string[]
   promptEngineeringSkills: string[]
+  frontendSkills: string[]
+  generalSkills: string[]
+  tools: string[]
 }
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
@@ -99,16 +107,59 @@ export function ProjectsSection({ projects, prompts }: { projects: Project[]; pr
 }
 
 export function AboutSection({ profile }: { profile: Profile }) {
+  const skillGroups = [
+    { label: "UI/UX design", skills: profile.uiuxSkills },
+    { label: "Prompt engineering", skills: profile.promptEngineeringSkills },
+    { label: "Frontend", skills: profile.frontendSkills },
+    { label: "Tools & collaboration", skills: [...profile.tools, ...profile.generalSkills] },
+  ]
+
   return (
-    <section id="about" className="portfolio-section about-section scroll-mt-20">
-      <div className="section-inner about-inner">
-        <div><p className="section-kicker">ABOUT</p><h2>About me.</h2></div>
-        <div className="about-copy">
-          <p className="about-name">{profile.displayName}</p>
-          <p>{profile.aboutIntro}</p>
-          <p>{profile.promptEngineeringApproach}</p>
-          <div className="skill-pills">{[...profile.uiuxSkills.slice(0, 3), ...profile.promptEngineeringSkills.slice(0, 3)].map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}</div>
-        </div>
+    <section id="about" className="portfolio-section about-section about-page scroll-mt-20">
+      <div className="section-inner about-page-inner">
+        <section className="about-profile" aria-labelledby="about-title">
+          <div className="about-portrait-wrap">
+            <div className="about-portrait-index">PROFILE / {profile.displayName}</div>
+            <ProfilePhoto alt={`Portrait of ${profile.name}`} variant="about" />
+          </div>
+          <div className="about-introduction">
+            <p className="section-kicker">A LITTLE ABOUT ME</p>
+            <h1 id="about-title">Designing with clarity. <span>Building for people.</span></h1>
+            <p className="about-name">{profile.displayName}</p>
+            <p>{profile.aboutIntro}</p>
+            <p>{profile.promptEngineeringApproach}</p>
+            <p>{profile.creativeInterests}</p>
+          </div>
+        </section>
+
+        <section className="about-skills" aria-labelledby="skills-title">
+          <div className="about-section-heading">
+            <p className="section-kicker">WHAT I BRING</p>
+            <h2 id="skills-title">A practice built across disciplines.</h2>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <article className="skill-group" key={group.label}>
+                <h3>{group.label}</h3>
+                <div className="skill-pills">
+                  {group.skills.map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-cv" aria-labelledby="cv-title">
+          <div>
+            <p className="section-kicker">THE FULL STORY</p>
+            <h2 id="cv-title">Experience, in detail.</h2>
+            <p>{profile.closingStatement}</p>
+            <p className="cv-file-note">Replace the file at <code>public/cv.pdf</code> to update this download.</p>
+          </div>
+          <a className="button-primary cv-download" href={CV_DOWNLOAD_PATH} download>
+            Download CV <Download aria-hidden="true" size={17} />
+          </a>
+        </section>
       </div>
     </section>
   )

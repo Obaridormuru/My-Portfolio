@@ -8,6 +8,7 @@ import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Menu, Moon, Sun } from "lucide-react"
+import { ProfilePhoto } from "@/components/profile-photo"
 
 const routes = [
   { href: "/", label: "Home" },
@@ -29,7 +30,13 @@ export function Navigation() {
   return (
     <header className="site-header sticky top-0 z-50 w-full">
       <nav aria-label="Main navigation" className="mx-auto flex h-[4.5rem] w-full max-w-6xl items-center justify-between px-6 sm:px-10">
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="flex items-center gap-6">
+          {pathname !== "/" ? (
+            <Link href="/" aria-label="Return to homepage" className="nav-profile-link">
+              <ProfilePhoto alt="Obaridormuru" variant="nav" shared />
+            </Link>
+          ) : null}
+          <div className="hidden items-center gap-8 md:flex">
           {routes.map((route) => (
             <Link
               key={route.href}
@@ -40,6 +47,7 @@ export function Navigation() {
               {route.label}
             </Link>
           ))}
+          </div>
         </div>
         <div className="ml-auto flex items-center gap-3">
           <Button

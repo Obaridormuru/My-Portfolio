@@ -119,38 +119,54 @@
   animation: hero-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.avatar-frame {
-  width: 9rem;
-  height: 9rem;
+.profile-photo {
+  position: relative;
+  flex: none;
   overflow: hidden;
-  border: 1px solid hsl(var(--foreground) / 0.2);
-  border-radius: 9999px;
-  padding: 0.35rem;
-  background: hsl(var(--foreground) / 0.03);
+  border: 1px solid hsl(var(--foreground) / 0.25);
+  border-radius: 50%;
+  background: hsl(var(--secondary));
+  will-change: transform;
 }
 
-.avatar-image {
+.profile-photo-image {
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 9999px;
+  border-radius: inherit;
   object-fit: cover;
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 500ms ease;
+  object-position: 50% 45%;
 }
 
-.avatar-frame:hover .avatar-image,
-.avatar-frame:focus-within .avatar-image {
-  transform: scale(1.12) rotate(3deg);
-  filter: saturate(1.15);
+.profile-photo-hero {
+  width: 13rem;
+  height: 13rem;
+  margin-bottom: 2rem;
+  padding: 0.3rem;
 }
 
-.avatar-frame {
-  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+.profile-photo-nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.12rem;
 }
 
-.avatar-frame:hover {
-  transform: translateY(-4px);
-  border-color: hsl(var(--foreground) / 0.5);
-  box-shadow: 0 1rem 2.5rem hsl(var(--foreground) / 0.12);
+.profile-photo-about {
+  width: min(68vw, 24rem);
+  height: min(68vw, 24rem);
+  padding: 0.45rem;
+  box-shadow: 0 1.5rem 4rem hsl(var(--foreground) / 0.09);
+}
+
+.nav-profile-link {
+  display: inline-flex;
+  flex: none;
+  border-radius: 50%;
+  outline-offset: 0.3rem;
+}
+
+.nav-profile-link:focus-visible {
+  outline: 2px solid hsl(var(--ring));
 }
 
 .eyebrow {
@@ -266,11 +282,11 @@
 }
 
 .route-transition {
-  animation: page-arrive 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: page-arrive 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes page-arrive {
-  from { opacity: 0; transform: translateY(2.25rem); }
+  from { opacity: 0; transform: translateY(0.6rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -589,12 +605,29 @@
 .section-end-link { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
 
 .about-section { border-top: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
-.about-inner { display: grid; gap: 2rem; }
-.about-inner h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
-.about-copy { max-width: 40rem; }
+.about-page-inner { display: flex; flex-direction: column; gap: clamp(4rem, 9vw, 7.5rem); }
+.about-profile { display: grid; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+.about-portrait-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.about-portrait-index { color: hsl(var(--muted-foreground)); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; }
+.about-introduction { max-width: 42rem; }
+.about-introduction h1 { margin: 0 0 1.5rem; color: hsl(var(--foreground)); font-size: clamp(2.5rem, 6.5vw, 5.2rem); font-weight: 550; letter-spacing: -0.07em; line-height: 0.98; text-wrap: balance; }
+.about-introduction h1 span { color: hsl(var(--muted-foreground)); }
 .about-name { margin: 0 0 1rem; color: hsl(var(--foreground)); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.about-copy > p:not(.about-name) { color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.7; }
-.skill-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.3rem 0; }
+.about-introduction > p:not(.about-name, .section-kicker) { color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.7; }
+.about-skills { border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
+.about-section-heading { max-width: 38rem; margin-bottom: 2rem; }
+.about-section-heading h2, .about-cv h2 { margin: 0; color: hsl(var(--foreground)); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 550; letter-spacing: -0.06em; line-height: 1.05; text-wrap: balance; }
+.skills-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid hsl(var(--border)); }
+.skill-group { min-width: 0; padding: 1.4rem 0; border-bottom: 1px solid hsl(var(--border)); }
+.skill-group h3 { margin: 0; color: hsl(var(--muted-foreground)); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+.skill-pills .badge { font-size: 0.75rem; }
+.about-cv { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
+.about-cv > div { max-width: 42rem; }
+.about-cv > div > p:not(.section-kicker, .cv-file-note) { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.65; }
+.cv-file-note { color: hsl(var(--muted-foreground)); font-size: 0.78rem; line-height: 1.6; }
+.cv-file-note code { border: 1px solid hsl(var(--border)); padding: 0.12rem 0.35rem; color: hsl(var(--foreground)); font-family: var(--font-mono); }
+.cv-download { flex: none; }
 .text-link { margin-top: 0.3rem; }
 
 .contact-section { border-top: 1px solid hsl(var(--border)); }
@@ -643,7 +676,12 @@
 
 @media (min-width: 900px) {
   .project-grid, .prompt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .about-inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 5rem; }
+  .about-profile { grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr); }
+  .about-portrait-wrap { align-items: flex-start; }
+  .about-portrait-index { text-align: left; }
+  .profile-photo-about { width: min(32vw, 25rem); height: min(32vw, 25rem); }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .about-cv { flex-direction: row; align-items: center; justify-content: space-between; }
   .contact-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5rem; }
   .contact-aside { min-height: 30rem; }
   .contact-form-panel { padding: 2rem; }
