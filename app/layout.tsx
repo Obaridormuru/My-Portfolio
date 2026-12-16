@@ -6,8 +6,8 @@ import { ThemeProvider } from "../components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "My Portfolio",
-  description: "Welcome to my professional portfolio",
+  title: "Obaridormuru — UI/UX Designer",
+  description: "UI/UX designer creating intuitive, user-friendly digital experiences that simplify complex ideas.",
 }
 
 export default function RootLayout({
@@ -16,16 +16,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className + " bg-black text-white"}>
+    <html lang="en" className="bg-background" suppressHydrationWarning>
+      <body className={inter.className + " bg-background text-foreground"}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem
           disableTransitionOnChange
         >
           <Navigation />
-          <main className="min-h-screen bg-black text-white">{children}</main>
+          <main className="min-h-screen bg-background text-foreground">{children}</main>
         </ThemeProvider>
       </body>
     </html>
