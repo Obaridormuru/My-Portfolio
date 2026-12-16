@@ -9,7 +9,7 @@ export default function Home() {
         <div className="hero-content flex w-full flex-col items-center">
           <div className="avatar-frame mb-8">
             <Image
-              src="/img/meeee.jpeg"
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/ECB18472-6B65-40E0-A85F-3480990A76C3-cAgSB9Lz1zXziLq9tM554XmvOxhMsN.jpg"
               alt="Portrait of Obaridormuru"
               width={160}
               height={160}
