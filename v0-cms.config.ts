@@ -23,5 +23,30 @@ export default defineConfig({
         tools: z.array(z.string()),
       }),
     }),
+    project: defineCollection({
+      label: "UI/UX Projects",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        title: z.string().min(1),
+        description: fields.textarea(),
+        role: z.string().min(1),
+        tools: z.array(z.string()),
+        designUrl: z.string().optional(),
+        liveUrl: z.string().optional(),
+        image: fields.image().optional(),
+      }),
+    }),
+    prompt: defineCollection({
+      label: "AI Prompt Templates",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        title: z.string().min(1),
+        category: z.string().min(1),
+        useCase: fields.textarea(),
+        prompt: fields.textarea(),
+      }),
+    }),
   },
 })
