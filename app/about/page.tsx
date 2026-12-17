@@ -2,8 +2,15 @@ import { cms } from "@/lib/cms"
 import { AboutSection } from "@/components/portfolio-sections"
 
 export default async function About() {
-  const profile = await cms.getEntry("profile", "obari")
+  const [profile, processEntries] = await Promise.all([
+    cms.getEntry("profile", "obari"),
+    cms.getEntries("process"),
+  ])
   if (!profile) throw new Error("Portfolio profile content is missing")
 
-  return <AboutSection profile={profile.data} />
+  const processSteps = processEntries
+    .map((entry) => entry.data)
+    .sort((first, second) => first.order - second.order)
+
+  return <AboutSection profile={profile.data} processSteps={processSteps} />
 }

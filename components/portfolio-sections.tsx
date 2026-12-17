@@ -22,6 +22,12 @@ type Prompt = {
   prompt: string
 }
 
+type ProcessStep = {
+  order: number
+  title: string
+  description: string
+}
+
 type Profile = {
   name: string
   displayName: string
@@ -110,7 +116,7 @@ export function ProjectsSection({ projects, prompts }: { projects: Project[]; pr
   )
 }
 
-export function AboutSection({ profile }: { profile: Profile }) {
+export function AboutSection({ profile, processSteps }: { profile: Profile; processSteps: ProcessStep[] }) {
   const skillGroups = [
     { label: "UI/UX design", skills: profile.uiuxSkills },
     { label: "Prompt engineering", skills: profile.promptEngineeringSkills },
@@ -130,8 +136,31 @@ export function AboutSection({ profile }: { profile: Profile }) {
             <h1 id="about-title">Designing with clarity. <span>Building for people.</span></h1>
             <p>{profile.aboutIntro}</p>
             <p>{profile.promptEngineeringApproach}</p>
-            <p>{profile.creativeInterests}</p>
           </div>
+        </section>
+
+        <section className="about-process" aria-labelledby="process-title">
+          <div className="about-process-heading">
+            <p className="section-kicker">HOW I WORK</p>
+            <h2 id="process-title">A thoughtful process, from intent to iteration.</h2>
+          </div>
+          <div className="about-process-grid">
+            {processSteps.map((step) => (
+              <article className="about-process-step" key={step.order}>
+                <p className="project-index">STAGE / {String(step.order).padStart(2, "0")}</p>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-inspiration" aria-labelledby="inspiration-title">
+          <div className="about-inspiration-heading">
+            <p className="section-kicker">BEYOND THE SCREEN</p>
+            <h2 id="inspiration-title">A little room for play and imagination.</h2>
+          </div>
+          <p className="about-inspiration-copy">{profile.creativeInterests}</p>
         </section>
 
         <section className="about-skills" aria-labelledby="skills-title">

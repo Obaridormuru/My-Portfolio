@@ -23,6 +23,16 @@ export default defineConfig({
         tools: z.array(z.string()),
       }),
     }),
+    process: defineCollection({
+      label: "Design Process",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        order: z.number().int().min(1),
+        title: z.string().min(1),
+        description: fields.textarea(),
+      }),
+    }),
     project: defineCollection({
       label: "UI/UX Projects",
       body: false,
