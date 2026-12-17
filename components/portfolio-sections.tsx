@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Download, ExternalLink } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { CopyPromptButton } from "@/components/copy-prompt-button"
 import { ProfilePhoto } from "@/components/profile-photo"
 import { CV_DOWNLOAD_PATH } from "@/lib/portfolio-assets"
 
@@ -77,7 +78,10 @@ export function PromptGrid({ prompts }: { prompts: Prompt[] }) {
     <div className="prompt-grid">
       {prompts.map((item, index) => (
         <article className="prompt-card" key={item.title}>
-          <p className="project-index">PROMPT / {String(index + 1).padStart(2, "0")} · {item.category}</p>
+          <div className="prompt-card-top">
+            <p className="project-index">PROMPT / {String(index + 1).padStart(2, "0")} · {item.category}</p>
+            <CopyPromptButton prompt={item.prompt} title={item.title} />
+          </div>
           <h3>{item.title}</h3>
           <p className="project-description">{item.useCase}</p>
           <blockquote>{item.prompt}</blockquote>
@@ -119,13 +123,11 @@ export function AboutSection({ profile }: { profile: Profile }) {
       <div className="section-inner about-page-inner">
         <section className="about-profile" aria-labelledby="about-title">
           <div className="about-portrait-wrap">
-            <div className="about-portrait-index">PROFILE / {profile.displayName}</div>
             <ProfilePhoto alt={`Portrait of ${profile.name}`} variant="about" />
           </div>
           <div className="about-introduction">
             <p className="section-kicker">A LITTLE ABOUT ME</p>
             <h1 id="about-title">Designing with clarity. <span>Building for people.</span></h1>
-            <p className="about-name">{profile.displayName}</p>
             <p>{profile.aboutIntro}</p>
             <p>{profile.promptEngineeringApproach}</p>
             <p>{profile.creativeInterests}</p>
@@ -154,7 +156,6 @@ export function AboutSection({ profile }: { profile: Profile }) {
             <p className="section-kicker">THE FULL STORY</p>
             <h2 id="cv-title">Experience, in detail.</h2>
             <p>{profile.closingStatement}</p>
-            <p className="cv-file-note">Replace the file at <code>public/cv.pdf</code> to update this download.</p>
           </div>
           <a className="button-primary cv-download" href={CV_DOWNLOAD_PATH} download>
             Download CV <Download aria-hidden="true" size={17} />

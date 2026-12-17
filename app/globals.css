@@ -27,7 +27,7 @@
   }
 
   .dark {
-    --background: 0 0% 4%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 95%;
     --card: 0 0% 7%;
     --card-foreground: 0 0% 95%;
@@ -126,6 +126,7 @@
   border: 1px solid hsl(var(--foreground) / 0.25);
   border-radius: 50%;
   background: hsl(var(--secondary));
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
   will-change: transform;
 }
 
@@ -136,6 +137,20 @@
   border-radius: inherit;
   object-fit: cover;
   object-position: 50% 45%;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 500ms ease;
+}
+
+.profile-photo-hero:hover .profile-photo-image,
+.profile-photo-hero:focus-within .profile-photo-image {
+  transform: scale(1.12) rotate(3deg);
+  filter: saturate(1.15);
+}
+
+.profile-photo-hero:hover,
+.profile-photo-hero:focus-within {
+  transform: translateY(-4px);
+  border-color: hsl(var(--foreground) / 0.5);
+  box-shadow: 0 1rem 2.5rem hsl(var(--foreground) / 0.12);
 }
 
 .profile-photo-hero {
@@ -291,7 +306,7 @@
 }
 
 .portfolio-section {
-  padding: clamp(4.5rem, 9vw, 8rem) 1.5rem;
+  padding: clamp(3rem, 6vw, 5rem) 1.5rem;
   scroll-margin-top: 4.5rem;
 }
 
@@ -592,7 +607,9 @@
 .prompt-heading { margin-bottom: 1.5rem; }
 .prompt-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .prompt-card { display: flex; flex-direction: column; padding: 1.25rem; }
+.prompt-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
 .prompt-card .project-index { margin-bottom: 0.7rem; font-size: 0.62rem; }
+.prompt-copy-button { flex-shrink: 0; }
 .prompt-card blockquote {
   margin: 1rem 0 0;
   border-top: 1px solid hsl(var(--border));
@@ -604,29 +621,27 @@
 
 .section-end-link { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
 
-.about-section { border-top: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
+.about-section { border-top: 1px solid hsl(var(--border)); background: hsl(var(--background)); }
 .about-page-inner { display: flex; flex-direction: column; gap: clamp(4rem, 9vw, 7.5rem); }
-.about-profile { display: grid; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
-.about-portrait-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.about-portrait-index { color: hsl(var(--muted-foreground)); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; }
+.about-profile { display: grid; align-items: start; gap: clamp(2rem, 6vw, 5rem); }
+.about-portrait-wrap { display: flex; flex-direction: column; align-items: center; }
 .about-introduction { max-width: 42rem; }
 .about-introduction h1 { margin: 0 0 1.5rem; color: hsl(var(--foreground)); font-size: clamp(2.5rem, 6.5vw, 5.2rem); font-weight: 550; letter-spacing: -0.07em; line-height: 0.98; text-wrap: balance; }
 .about-introduction h1 span { color: hsl(var(--muted-foreground)); }
-.about-name { margin: 0 0 1rem; color: hsl(var(--foreground)); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.about-introduction > p:not(.about-name, .section-kicker) { color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.7; }
+.about-introduction > p:not(.section-kicker) { color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.7; }
 .about-skills { border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
 .about-section-heading { max-width: 38rem; margin-bottom: 2rem; }
 .about-section-heading h2, .about-cv h2 { margin: 0; color: hsl(var(--foreground)); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 550; letter-spacing: -0.06em; line-height: 1.05; text-wrap: balance; }
-.skills-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid hsl(var(--border)); }
-.skill-group { min-width: 0; padding: 1.4rem 0; border-bottom: 1px solid hsl(var(--border)); }
-.skill-group h3 { margin: 0; color: hsl(var(--muted-foreground)); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.skill-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
-.skill-pills .badge { font-size: 0.75rem; }
+.skills-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+.skill-group { position: relative; min-width: 0; overflow: hidden; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); padding: 1.35rem; transition: border-color 200ms ease, transform 200ms ease; }
+.skill-group:hover { transform: translateY(-3px); border-color: hsl(var(--muted-foreground) / 0.65); }
+.skill-group::before { position: absolute; top: 0; left: 0; width: 2.25rem; height: 0.2rem; background: hsl(var(--foreground)); content: ""; }
+.skill-group h3 { margin: 0; color: hsl(var(--foreground)); font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.skill-pills .badge { border-radius: 9999px; font-size: 0.75rem; }
 .about-cv { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
 .about-cv > div { max-width: 42rem; }
-.about-cv > div > p:not(.section-kicker, .cv-file-note) { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.65; }
-.cv-file-note { color: hsl(var(--muted-foreground)); font-size: 0.78rem; line-height: 1.6; }
-.cv-file-note code { border: 1px solid hsl(var(--border)); padding: 0.12rem 0.35rem; color: hsl(var(--foreground)); font-family: var(--font-mono); }
+.about-cv > div > p:not(.section-kicker) { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.65; }
 .cv-download { flex: none; }
 .text-link { margin-top: 0.3rem; }
 
@@ -678,9 +693,8 @@
   .project-grid, .prompt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .about-profile { grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr); }
   .about-portrait-wrap { align-items: flex-start; }
-  .about-portrait-index { text-align: left; }
   .profile-photo-about { width: min(32vw, 25rem); height: min(32vw, 25rem); }
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .about-cv { flex-direction: row; align-items: center; justify-content: space-between; }
   .contact-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5rem; }
   .contact-aside { min-height: 30rem; }
