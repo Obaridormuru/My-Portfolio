@@ -28,6 +28,14 @@ type ProcessStep = {
   description: string
 }
 
+type Credential = {
+  order: number
+  category: "Education" | "Certification"
+  title: string
+  period: string
+  institution: string
+}
+
 type Profile = {
   name: string
   displayName: string
@@ -116,7 +124,7 @@ export function ProjectsSection({ projects, prompts }: { projects: Project[]; pr
   )
 }
 
-export function AboutSection({ profile, processSteps }: { profile: Profile; processSteps: ProcessStep[] }) {
+export function AboutSection({ profile, processSteps, credentials }: { profile: Profile; processSteps: ProcessStep[]; credentials: Credential[] }) {
   const skillGroups = [
     { label: "UI/UX design", skills: profile.uiuxSkills },
     { label: "Prompt engineering", skills: profile.promptEngineeringSkills },
@@ -175,6 +183,25 @@ export function AboutSection({ profile, processSteps }: { profile: Profile; proc
                 <div className="skill-pills">
                   {group.skills.map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}
                 </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-credentials" aria-labelledby="credentials-title">
+          <div className="about-section-heading">
+            <p className="section-kicker">EDUCATION & CERTIFICATIONS</p>
+            <h2 id="credentials-title">Learning, applied.</h2>
+          </div>
+          <div className="credential-grid">
+            {credentials.map((credential) => (
+              <article className="credential-item" key={credential.order}>
+                <div className="credential-item-heading">
+                  <p className="project-index">{credential.category}</p>
+                  <p className="credential-period">{credential.period}</p>
+                </div>
+                <h3>{credential.title}</h3>
+                <p className="credential-institution">{credential.institution}</p>
               </article>
             ))}
           </div>

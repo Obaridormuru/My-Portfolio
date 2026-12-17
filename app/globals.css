@@ -653,6 +653,14 @@
 .skill-group h3 { margin: 0; color: hsl(var(--foreground)); font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em; }
 .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
 .skill-pills .badge { border-radius: 9999px; font-size: 0.75rem; }
+.about-credentials { border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
+.credential-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.credential-item { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; border-top: 1px solid hsl(var(--border)); padding: 1.2rem 0; }
+.credential-item-heading { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; }
+.credential-item-heading .project-index { margin: 0; font-size: 0.65rem; }
+.credential-period { margin: 0; color: hsl(var(--muted-foreground)); font-size: 0.78rem; }
+.credential-item h3 { margin: 0.5rem 0 0; color: hsl(var(--foreground)); font-size: clamp(1.2rem, 2.5vw, 1.5rem); font-weight: 550; letter-spacing: -0.03em; }
+.credential-institution { margin: 0; color: hsl(var(--muted-foreground)); font-size: 0.9rem; line-height: 1.6; }
 .about-cv { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
 .about-cv > div { max-width: 42rem; }
 .about-cv > div > p:not(.section-kicker) { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.65; }
@@ -709,6 +717,7 @@
   .about-portrait-wrap { align-items: flex-start; }
   .profile-photo-about { width: min(32vw, 25rem); height: min(32vw, 25rem); }
   .about-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   .about-inspiration { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .about-cv { flex-direction: row; align-items: center; justify-content: space-between; }

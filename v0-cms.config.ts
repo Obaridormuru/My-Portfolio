@@ -33,6 +33,18 @@ export default defineConfig({
         description: fields.textarea(),
       }),
     }),
+    credential: defineCollection({
+      label: "Education & Certifications",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        order: z.number().int().min(1),
+        category: z.enum(["Education", "Certification"]),
+        title: z.string().min(1),
+        period: z.string().min(1),
+        institution: z.string().min(1),
+      }),
+    }),
     project: defineCollection({
       label: "UI/UX Projects",
       body: false,
