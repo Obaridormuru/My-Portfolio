@@ -1,59 +1,30 @@
-"use client"
-
-import Image from "next/image"
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { ArrowDownRight } from "lucide-react"
+import { cms } from "@/lib/cms"
+import { ProfilePhoto } from "@/components/profile-photo"
 
-export default function Home() {
+export default async function Home() {
+  const profile = await cms.getEntry("profile", "obari")
+  if (!profile) throw new Error("Portfolio profile content is missing")
+
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] flex-col items-center justify-center gap-6 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative"
-      >
-        <div className="mb-8 relative">
-          <div className="w-32 h-32 md:w-40 md:h-40 mx-auto relative">
-            <Image
-              src="/img/meeee.jpeg"
-              alt="Profile picture"
-              width={200}
-              height={200}
-              className="rounded-full object-cover border-4 border-grey h-32 w-32 md:h-40 md:w-40"
-              priority
-            />
+    <section id="home" className="hero mx-auto flex min-h-[calc(100svh-4.5rem)] w-full max-w-6xl flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
+        <div className="hero-content flex w-full flex-col items-center">
+          <ProfilePhoto
+            alt={`Portrait of ${profile.data.name}`}
+            variant="hero"
+            shared
+            priority
+          />
+          <p className="eyebrow mb-5">{profile.data.heroEyebrow}</p>
+          <h1 className="hero-title text-balance">Hi, I&apos;m <span>{profile.data.displayName}</span></h1>
+          <p className="hero-description mt-6 max-w-2xl text-pretty">{profile.data.heroDescription}</p>
+          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+            <Link className="button-primary" href="/projects">Explore my work <ArrowDownRight aria-hidden="true" size={17} /></Link>
+            <Link className="button-secondary" href="/contact">Get in touch <ArrowDownRight aria-hidden="true" size={17} /></Link>
           </div>
         </div>
-        <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">
-          Hi, I&apos;m <span className="text-primary">Obaridormuru</span>
-        </h1>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        <p className="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8">
-a UI/UX Designer passionate about creating intuitive, user-friendly, and visually engaging digital experiences that simplify complex ideas.        </p>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="flex gap-4"
-      >
-        <Link href="/projects">
-          <Button size="lg">View Projects</Button>
-        </Link>
-        <Link href="/contact">
-          <Button size="lg" variant="outline">
-            Contact Me
-          </Button>
-        </Link>
-      </motion.div>
-    </div>
+        <Link className="scroll-link mt-10" href="/about"><ArrowDownRight aria-hidden="true" size={15} /><span>A LITTLE ABOUT ME</span></Link>
+    </section>
   )
 }
-

@@ -2,12 +2,14 @@ import { Inter } from 'next/font/google'
 import "./globals.css"
 import { Navigation } from "../components/navigation"
 import { ThemeProvider } from "../components/theme-provider"
+import { RouteTransition } from "../components/route-transition"
+import { LayoutGroup } from "framer-motion"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "My Portfolio",
-  description: "Welcome to my professional portfolio",
+  title: "Obaridormuru — UI/UX Designer & Prompt Engineer",
+  description: "UI/UX designer and prompt engineer creating intuitive digital experiences and clear, structured prompts for useful, consistent AI outputs.",
 }
 
 export default function RootLayout({
@@ -16,16 +18,18 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className + " bg-black text-white"}>
+    <html lang="en" className="bg-background" suppressHydrationWarning>
+      <body className={inter.className + " bg-background text-foreground"}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <Navigation />
-          <main className="min-h-screen bg-black text-white">{children}</main>
+          <LayoutGroup id="portfolio-routes">
+            <Navigation />
+            <main className="min-h-screen bg-background text-foreground"><RouteTransition>{children}</RouteTransition></main>
+          </LayoutGroup>
         </ThemeProvider>
       </body>
     </html>
