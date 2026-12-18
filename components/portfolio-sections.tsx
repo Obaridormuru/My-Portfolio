@@ -41,7 +41,6 @@ type Profile = {
   displayName: string
   aboutIntro: string
   promptEngineeringApproach: string
-  creativeInterests: string
   closingStatement: string
   uiuxSkills: string[]
   promptEngineeringSkills: string[]
@@ -161,14 +160,6 @@ export function AboutSection({ profile, processSteps, credentials }: { profile: 
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="about-inspiration" aria-labelledby="inspiration-title">
-          <div className="about-inspiration-heading">
-            <p className="section-kicker">BEYOND THE SCREEN</p>
-            <h2 id="inspiration-title">A little room for play and imagination.</h2>
-          </div>
-          <p className="about-inspiration-copy">{profile.creativeInterests}</p>
         </section>
 
         <section className="about-skills" aria-labelledby="skills-title">

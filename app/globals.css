@@ -629,20 +629,14 @@
 .about-introduction h1 { margin: 0 0 1.5rem; color: hsl(var(--foreground)); font-size: clamp(2.5rem, 6.5vw, 5.2rem); font-weight: 550; letter-spacing: -0.07em; line-height: 0.98; text-wrap: balance; }
 .about-introduction h1 span { color: hsl(var(--muted-foreground)); }
 .about-introduction > p:not(.section-kicker) { color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.7; }
-.about-process,
-.about-inspiration { border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
+.about-process { border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
 .about-process-heading { max-width: 38rem; }
-.about-process-heading h2,
-.about-inspiration-heading h2 { margin: 0; color: hsl(var(--foreground)); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 550; letter-spacing: -0.06em; line-height: 1.05; text-wrap: balance; }
+.about-process-heading h2 { margin: 0; color: hsl(var(--foreground)); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 550; letter-spacing: -0.06em; line-height: 1.05; text-wrap: balance; }
 .about-process-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
 .about-process-step { min-width: 0; border-top: 1px solid hsl(var(--border)); padding-top: 1rem; }
 .about-process-step .project-index { margin: 0 0 0.85rem; font-size: 0.65rem; }
 .about-process-step h3 { margin: 0; color: hsl(var(--foreground)); font-size: 1.2rem; font-weight: 550; letter-spacing: -0.03em; }
-.about-process-step > p:last-child,
-.about-inspiration-copy { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.7; }
-.about-inspiration { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-.about-inspiration-heading { max-width: 38rem; }
-.about-inspiration-copy { max-width: 34rem; margin: 0; }
+.about-process-step > p:last-child { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.7; }
 .about-skills { border-top: 1px solid hsl(var(--border)); padding-top: clamp(2.5rem, 6vw, 4rem); }
 .about-section-heading { max-width: 38rem; margin-bottom: 2rem; }
 .about-section-heading h2, .about-cv h2 { margin: 0; color: hsl(var(--foreground)); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 550; letter-spacing: -0.06em; line-height: 1.05; text-wrap: balance; }
@@ -718,7 +712,6 @@
   .profile-photo-about { width: min(32vw, 25rem); height: min(32vw, 25rem); }
   .about-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-  .about-inspiration { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .about-cv { flex-direction: row; align-items: center; justify-content: space-between; }
   .contact-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5rem; }
